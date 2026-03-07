@@ -72,7 +72,7 @@ export default function Navbar() {
                 </a>
 
                 {/* Desktop Links */}
-                <div style={{ display: "flex", alignItems: "center", gap: "32px" }} className="hidden md:flex">
+                <div style={{ alignItems: "center", gap: "32px" }} className="hidden md:flex">
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
