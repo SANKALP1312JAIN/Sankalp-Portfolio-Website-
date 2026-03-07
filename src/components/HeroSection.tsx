@@ -21,13 +21,13 @@ export default function HeroSection() {
             <div style={{
                 position: "absolute", top: "15%", left: "0%",
                 width: "600px", height: "600px",
-                background: "radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%)",
+                background: "radial-gradient(circle, var(--hero-glow1) 0%, transparent 70%)",
                 pointerEvents: "none", zIndex: 0,
             }} />
             <div style={{
                 position: "absolute", bottom: "10%", right: "0%",
                 width: "400px", height: "400px",
-                background: "radial-gradient(circle, rgba(0,212,255,0.04) 0%, transparent 70%)",
+                background: "radial-gradient(circle, var(--hero-glow2) 0%, transparent 70%)",
                 pointerEvents: "none", zIndex: 0,
             }} />
 
@@ -69,7 +69,7 @@ export default function HeroSection() {
                         lineHeight: 1.05,
                         letterSpacing: "-0.03em",
                         marginBottom: "16px",
-                        color: "#ffffff",
+                        color: "var(--foreground)",
                     }}>
                         Hi, I&apos;m{" "}
                         <span style={{ color: "var(--accent)" }}>
@@ -146,7 +146,7 @@ export default function HeroSection() {
                             position: "absolute",
                             bottom: 0, left: 0, right: 0,
                             height: "40%",
-                            background: "linear-gradient(to top, rgba(10,14,23,0.5), transparent)",
+                            background: "linear-gradient(to top, var(--photo-gradient), transparent)",
                             pointerEvents: "none",
                         }} />
                         {/* Cyan accent overlay border */}
@@ -154,7 +154,7 @@ export default function HeroSection() {
                             position: "absolute",
                             inset: 0,
                             borderRadius: "20px",
-                            boxShadow: "inset 0 0 0 1px rgba(0,212,255,0.15)",
+                            boxShadow: "inset 0 0 0 1px var(--photo-inner-border)",
                             pointerEvents: "none",
                         }} />
                     </div>

@@ -56,9 +56,9 @@ export default function Navbar() {
                 left: 0,
                 right: 0,
                 zIndex: 50,
-                backgroundColor: isScrolled ? "rgba(10,14,23,0.95)" : "transparent",
+                backgroundColor: isScrolled ? "var(--nav-bg)" : "transparent",
                 backdropFilter: isScrolled ? "blur(12px)" : "none",
-                borderBottom: isScrolled ? "1px solid rgba(0,212,255,0.1)" : "1px solid transparent",
+                borderBottom: isScrolled ? "1px solid var(--nav-border)" : "1px solid transparent",
                 transition: "background-color 0.4s ease, border-color 0.4s ease",
                 padding: isScrolled ? "14px 0" : "22px 0",
             }}
@@ -80,13 +80,13 @@ export default function Navbar() {
                             style={{
                                 fontSize: "0.88rem",
                                 fontWeight: 500,
-                                color: activeSection === link.id ? "var(--accent)" : "rgba(240,246,255,0.7)",
+                                color: activeSection === link.id ? "var(--accent)" : "var(--link-color-dim)",
                                 textDecoration: "none",
                                 transition: "color 0.2s ease",
                                 letterSpacing: "0.01em",
                             }}
                             onMouseEnter={e => (e.currentTarget.style.color = "var(--accent)")}
-                            onMouseLeave={e => (e.currentTarget.style.color = activeSection === link.id ? "var(--accent)" : "rgba(240,246,255,0.7)")}
+                            onMouseLeave={e => (e.currentTarget.style.color = activeSection === link.id ? "var(--accent)" : "var(--link-color-dim)")}
                         >
                             {link.name}
                         </a>
@@ -111,8 +111,8 @@ export default function Navbar() {
                                 color: "var(--muted-fg)",
                                 width: "38px", height: "38px",
                                 borderRadius: "50%",
-                                background: "rgba(255,255,255,0.07)",
-                                border: "1px solid rgba(255,255,255,0.1)",
+                                background: "var(--theme-btn-bg)",
+                                border: "1px solid var(--theme-btn-border)",
                                 cursor: "pointer",
                                 display: "flex", alignItems: "center", justifyContent: "center",
                             }}
@@ -129,8 +129,8 @@ export default function Navbar() {
                         style={{
                             width: "42px", height: "42px",
                             borderRadius: "12px",
-                            background: "rgba(255,255,255,0.1)",
-                            border: "1px solid rgba(255,255,255,0.12)",
+                            background: "var(--hamburger-bg)",
+                            border: "1px solid var(--hamburger-border)",
                             cursor: "pointer",
                             display: "flex", alignItems: "center", justifyContent: "center",
                             flexDirection: "column", gap: "5px",
@@ -158,7 +158,7 @@ export default function Navbar() {
                                 position: "fixed",
                                 inset: 0,
                                 zIndex: 55,
-                                background: "rgba(5, 8, 18, 0.85)",
+                                background: "var(--menu-overlay-bg)",
                                 backdropFilter: "blur(6px)",
                             }}
                         />
@@ -175,8 +175,8 @@ export default function Navbar() {
                                 left: "12px",
                                 right: "12px",
                                 zIndex: 60,
-                                background: "rgba(16, 21, 36, 0.98)",
-                                border: "1px solid rgba(255,255,255,0.08)",
+                                background: "var(--menu-panel-bg)",
+                                border: "1px solid var(--menu-panel-border)",
                                 borderRadius: "20px",
                                 padding: "28px 24px 24px",
                                 boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
@@ -192,8 +192,8 @@ export default function Navbar() {
                                     right: "16px",
                                     width: "36px", height: "36px",
                                     borderRadius: "50%",
-                                    background: "rgba(255,255,255,0.08)",
-                                    border: "1px solid rgba(255,255,255,0.1)",
+                                    background: "var(--menu-close-bg)",
+                                    border: "1px solid var(--menu-close-border)",
                                     cursor: "pointer",
                                     display: "flex", alignItems: "center", justifyContent: "center",
                                     color: "var(--foreground)",
@@ -250,8 +250,8 @@ export default function Navbar() {
                                     gap: "8px",
                                     padding: "16px",
                                     borderRadius: "14px",
-                                    background: "#ffffff",
-                                    color: "#0a0e17",
+                                    background: "var(--cta-pill-bg)",
+                                    color: "var(--cta-pill-color)",
                                     textDecoration: "none",
                                     fontSize: "1rem",
                                     fontWeight: 700,
