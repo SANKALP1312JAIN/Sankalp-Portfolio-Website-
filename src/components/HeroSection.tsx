@@ -32,14 +32,10 @@ export default function HeroSection() {
             }} />
 
             <div
-                className="container"
+                className="container hero-grid"
                 style={{
                     position: "relative",
                     zIndex: 1,
-                    display: "grid",
-                    gridTemplateColumns: "1fr auto",
-                    gap: "64px",
-                    alignItems: "center",
                 }}
             >
                 {/* ── Left: Text Content ── */}
@@ -48,15 +44,16 @@ export default function HeroSection() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
                     style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}
+                    className="hero-text"
                 >
                     {/* Badge */}
                     <span style={{
                         display: "inline-flex",
                         alignItems: "center",
                         gap: "8px",
-                        fontSize: "1rem",
+                        fontSize: "0.85rem",
                         fontWeight: 600,
-                        letterSpacing: "0.2em",
+                        letterSpacing: "0.15em",
                         textTransform: "uppercase",
                         color: "var(--accent)",
                         fontFamily: "monospace",
@@ -67,7 +64,7 @@ export default function HeroSection() {
 
                     {/* Name */}
                     <h1 style={{
-                        fontSize: "clamp(2.8rem, 6vw, 5rem)",
+                        fontSize: "clamp(2.2rem, 6vw, 5rem)",
                         fontWeight: 900,
                         lineHeight: 1.05,
                         letterSpacing: "-0.03em",
@@ -82,10 +79,10 @@ export default function HeroSection() {
 
                     {/* College */}
                     <p style={{
-                        fontSize: "0.95rem",
+                        fontSize: "0.82rem",
                         color: "var(--accent)",
                         fontWeight: 600,
-                        letterSpacing: "0.15em",
+                        letterSpacing: "0.08em",
                         textTransform: "uppercase",
                         marginBottom: "20px",
                         opacity: 0.85,
@@ -133,24 +130,16 @@ export default function HeroSection() {
                     initial={{ opacity: 0, x: 32 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                    style={{ flexShrink: 0 }}
+                    className="hero-photo-wrapper"
                 >
-                    <div style={{
-                        width: "360px",
-                        height: "440px",
-                        borderRadius: "20px",
-                        overflow: "hidden",
-                        border: "1.5px solid var(--border)",
-                        boxShadow: "0 0 0 6px rgba(0,212,255,0.05), 0 0 60px rgba(0,212,255,0.12), 0 24px 48px rgba(0,0,0,0.5)",
-                        position: "relative",
-                    }}>
+                    <div className="hero-photo">
                         <Image
                             src="/sankalp jain professional photo.png"
                             alt="Sankalp Jain"
                             fill
                             className="object-cover object-top"
                             priority
-                            sizes="360px"
+                            sizes="(max-width: 768px) 240px, 360px"
                         />
                         {/* Subtle bottom gradient */}
                         <div style={{

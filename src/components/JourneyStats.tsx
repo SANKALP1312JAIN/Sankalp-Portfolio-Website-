@@ -308,10 +308,10 @@ export default function JourneyStats() {
                     </div>
 
                     {/* Breakdown + Rating — side by side */}
-                    <div style={{ display: "flex", gap: "16px", alignItems: "stretch" }}>
+                    <div style={{ display: "flex", gap: "16px", alignItems: "stretch", flexWrap: "wrap" }}>
 
-                        {/* Problem Breakdown — fixed width */}
-                        <div style={{ ...cardStyle, flexShrink: 0, width: "300px" }}>
+                        {/* Problem Breakdown — flexible width */}
+                        <div style={{ ...cardStyle, flex: "1 1 260px", minWidth: "0" }}>
                             <p style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--muted-fg)", marginBottom: "20px" }}>Problem Breakdown</p>
                             <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
                                 <div style={{ width: "120px", height: "120px", flexShrink: 0, position: "relative" }}>

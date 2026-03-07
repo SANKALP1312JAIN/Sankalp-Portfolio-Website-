@@ -203,3 +203,86 @@ body::before {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
+
+/* ─── Hero layout ─── */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-photo-wrapper {
+  flex-shrink: 0;
+}
+
+.hero-photo {
+  width: 360px;
+  height: 440px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 0 0 6px rgba(0,212,255,0.05), 0 0 60px rgba(0,212,255,0.12), 0 24px 48px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+/* ─── About grid ─── */
+.about-grid {
+  grid-template-columns: 1fr;
+}
+
+/* ─── Mobile breakpoint ─── */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Hero: stack vertically, center content */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    justify-items: center;
+    text-align: left;
+  }
+
+  /* On mobile, show photo first (order) */
+  .hero-photo-wrapper {
+    order: -1;
+  }
+
+  .hero-photo {
+    width: 220px;
+    height: 270px;
+  }
+
+  /* Text content: keep left-aligned but full width */
+  .hero-text {
+    width: 100%;
+    align-items: flex-start !important;
+  }
+
+  /* Cards: reduce padding */
+  .card {
+    padding: 20px 16px;
+  }
+
+  /* Sections: reduce vertical padding */
+  section {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-photo {
+    width: 180px;
+    height: 220px;
+  }
+
+  .btn-accent,
+  .btn-outline {
+    padding: 10px 20px;
+    font-size: 0.85rem;
+  }
+}
