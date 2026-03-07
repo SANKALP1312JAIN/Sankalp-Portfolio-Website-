@@ -198,7 +198,7 @@ const skillsData: Record<string, string[]> = {
   "Backend & APIs": ["Node.js", "Express.js", "FastAPI", "Flask", "REST APIs", "OAuth2", "JWT"],
   "Frontend": ["React.js", "Next.js", "HTML", "CSS", "Tailwind CSS"],
   "ML & Frameworks": ["PyTorch", "TensorFlow", "scikit-learn", "LangGraph", "Docker", "Git"],
-  "Core Computer Science": ["Data Structures & Algorithms", "Operating Systems", "DBMS", "Advanced DBMS", "Computer Networks", "OOP", "Software Engineering", "Computer Architecture", "Theory of Computation", "Design & Analysis of Algorithms"],
+  "Core Computer Science": ["Data Structures & Algorithms", "Operating Systems", "DBMS", "Advanced DBMS", "Computer Networks", "Distributed Systems", "OOP", "Software Engineering", "Computer Architecture", "Theory of Computation", "Design & Analysis of Algorithms"],
   "Mathematics for CS": ["Discrete Mathematics", "Probability & Statistics"],
   "Artificial Intelligence & Data": ["Machine Learning", "Deep Learning", "Natural Language Processing", "Computer Vision"],
   "Emerging Technologies": ["Blockchain Technology & Applications"],
