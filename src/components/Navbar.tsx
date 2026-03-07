@@ -92,6 +92,25 @@ export default function Navbar() {
                         </a>
                     ))}
 
+                    {mounted && (
+                        <button
+                            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                            style={{
+                                color: "var(--muted-fg)",
+                                width: "36px", height: "36px",
+                                borderRadius: "50%",
+                                background: "var(--theme-btn-bg)",
+                                border: "1px solid var(--theme-btn-border)",
+                                cursor: "pointer",
+                                display: "flex", alignItems: "center", justifyContent: "center",
+                                transition: "all 0.2s ease",
+                            }}
+                            aria-label="Toggle theme"
+                        >
+                            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+                        </button>
+                    )}
+
                     <a
                         href="#contact"
                         className="btn-accent"
