@@ -62,6 +62,7 @@ function StatBox({ label, value, accent, color }: { label: string; value: string
 const lineChartOptions: ChartOptions<'line'> = {
     responsive: true,
     maintainAspectRatio: false,
+    resizeDelay: 0,
     plugins: {
         legend: { display: false },
         tooltip: {
@@ -85,12 +86,12 @@ const lineChartOptions: ChartOptions<'line'> = {
         x: {
             type: 'time',
             time: { unit: 'month', displayFormats: { month: 'MMM yy' } },
-            ticks: { color: '#4a5568', maxTicksLimit: 6, maxRotation: 0, font: { size: 10 } },
+            ticks: { color: '#4a5568', maxTicksLimit: 4, maxRotation: 0, font: { size: 9 } },
             grid: { color: 'rgba(255,255,255,0.04)' },
             border: { display: false }
         },
         y: {
-            ticks: { color: '#4a5568', maxTicksLimit: 5, font: { size: 10 } },
+            ticks: { color: '#4a5568', maxTicksLimit: 4, font: { size: 9 } },
             grid: { color: 'rgba(255,255,255,0.04)' },
             border: { display: false }
         }
@@ -313,10 +314,10 @@ export default function JourneyStats() {
                         {/* Problem Breakdown — flexible width */}
                         <div style={{ ...cardStyle, flex: "1 1 260px", minWidth: "0" }}>
                             <p style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--muted-fg)", marginBottom: "20px" }}>Problem Breakdown</p>
-                            <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
-                                <div style={{ width: "120px", height: "120px", flexShrink: 0, position: "relative" }}>
+                            <div style={{ display: "flex", alignItems: "center", gap: "24px", flexWrap: "wrap", justifyContent: "center" }}>
+                                <div style={{ width: "130px", height: "130px", flexShrink: 0, position: "relative" }}>
                                     {lcStatsAPI
-                                        ? <Doughnut data={doughnutData} options={{ maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { backgroundColor: "#111827" } } }} />
+                                        ? <Doughnut data={doughnutData} options={{ maintainAspectRatio: true, plugins: { legend: { display: false }, tooltip: { backgroundColor: "#111827" } } }} />
                                         : <div style={{ width: "100%", height: "100%", borderRadius: "50%", border: "2px dashed var(--border)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted-fg)", fontSize: "0.8rem" }}>N/A</div>
                                     }
                                 </div>
@@ -337,9 +338,9 @@ export default function JourneyStats() {
                         </div>
 
                         {/* LC Rating chart — takes remaining width */}
-                        <div style={{ ...cardStyle, flex: 1, minWidth: 0 }}>
+                        <div style={{ ...cardStyle, flex: "1 1 240px", minWidth: "0" }}>
                             <p style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--muted-fg)", marginBottom: "20px" }}>Rating Progress</p>
-                            <div style={{ width: "100%", height: "210px", position: "relative" }}>
+                            <div style={{ width: "100%", height: "180px", position: "relative" }}>
                                 {lcHistory ? <Line data={lcHistory as any} options={lineChartOptions} /> : <EmptyChart />}
                             </div>
                         </div>
@@ -377,9 +378,9 @@ export default function JourneyStats() {
                         <StatBox label="Problems Solved" value={solvedProblemsCount || '--'} accent />
                     </div>
 
-                    <div style={{ ...cardStyle }}>
+                    <div style={{ ...cardStyle, minWidth: "0", overflow: "hidden" }}>
                         <p style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--muted-fg)", marginBottom: "20px" }}>Rating Progress</p>
-                        <div style={{ width: "100%", height: "220px", position: "relative" }}>
+                        <div style={{ width: "100%", height: "180px", position: "relative" }}>
                             {cfHistory ? <Line data={cfHistory as any} options={lineChartOptions} /> : <EmptyChart />}
                         </div>
                     </div>
