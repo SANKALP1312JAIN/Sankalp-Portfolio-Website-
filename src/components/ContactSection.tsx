@@ -17,7 +17,7 @@ export default function ContactSection() {
                         <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 800, letterSpacing: "-0.02em", marginBottom: "16px", color: "var(--foreground)" }}>
                             Let&apos;s work together
                         </h2>
-                        <p style={{ color: "var(--muted-fg)", maxWidth: "480px", margin: "0 auto", lineHeight: 1.75, fontSize: "1rem" }}>
+                        <p style={{ color: "var(--muted-fg)", maxWidth: "520px", lineHeight: 1.75, fontSize: "1rem", margin: "0 0 48px" }}>
                             If you have an interesting challenge, a project in mind, or just want to connect — drop me a line.
                         </p>
                     </motion.div>

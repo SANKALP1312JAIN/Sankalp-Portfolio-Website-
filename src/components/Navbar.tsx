@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
@@ -10,20 +10,39 @@ export default function Navbar() {
     const { theme, setTheme } = useTheme();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState("home");
 
     useEffect(() => {
         setMounted(true);
-        const handleScroll = () => setIsScrolled(window.scrollY > 60);
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 60);
+
+            // Detect active section
+            const sections = ["home", "projects", "journey", "about", "contact"];
+            for (const id of sections.reverse()) {
+                const el = document.getElementById(id);
+                if (el && window.scrollY >= el.offsetTop - 120) {
+                    setActiveSection(id);
+                    break;
+                }
+            }
+        };
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Lock body scroll when menu open
+    useEffect(() => {
+        document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+        return () => { document.body.style.overflow = ""; };
+    }, [isMobileMenuOpen]);
+
     const navLinks = [
-        { name: "Home", href: "#home" },
-        { name: "About", href: "#about" },
-        { name: "Projects", href: "#projects" },
-        { name: "Journey", href: "#journey" },
-        { name: "Contact", href: "#contact" },
+        { name: "Home", href: "#home", id: "home" },
+        { name: "About", href: "#about", id: "about" },
+        { name: "Projects", href: "#projects", id: "projects" },
+        { name: "Journey", href: "#journey", id: "journey" },
+        { name: "Contact", href: "#contact", id: "contact" },
     ];
 
     return (
@@ -40,7 +59,7 @@ export default function Navbar() {
                 backgroundColor: isScrolled ? "rgba(10,14,23,0.95)" : "transparent",
                 backdropFilter: isScrolled ? "blur(12px)" : "none",
                 borderBottom: isScrolled ? "1px solid rgba(0,212,255,0.1)" : "1px solid transparent",
-                transition: "background-color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease",
+                transition: "background-color 0.4s ease, border-color 0.4s ease",
                 padding: isScrolled ? "14px 0" : "22px 0",
             }}
         >
@@ -61,13 +80,13 @@ export default function Navbar() {
                             style={{
                                 fontSize: "0.88rem",
                                 fontWeight: 500,
-                                color: "rgba(240,246,255,0.7)",
+                                color: activeSection === link.id ? "var(--accent)" : "rgba(240,246,255,0.7)",
                                 textDecoration: "none",
                                 transition: "color 0.2s ease",
                                 letterSpacing: "0.01em",
                             }}
                             onMouseEnter={e => (e.currentTarget.style.color = "var(--accent)")}
-                            onMouseLeave={e => (e.currentTarget.style.color = "rgba(240,246,255,0.7)")}
+                            onMouseLeave={e => (e.currentTarget.style.color = activeSection === link.id ? "var(--accent)" : "rgba(240,246,255,0.7)")}
                         >
                             {link.name}
                         </a>
@@ -82,111 +101,165 @@ export default function Navbar() {
                     </a>
                 </div>
 
-                {/* Mobile toggle */}
-                <div className="flex md:hidden items-center gap-3">
+                {/* Mobile controls */}
+                <div className="flex md:hidden items-center gap-2">
+                    {/* Theme toggle */}
                     {mounted && (
                         <button
                             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                            style={{ color: "var(--muted-fg)", padding: "6px", background: "none", border: "none", cursor: "pointer", zIndex: 60, position: "relative" }}
+                            style={{
+                                color: "var(--muted-fg)",
+                                width: "38px", height: "38px",
+                                borderRadius: "50%",
+                                background: "rgba(255,255,255,0.07)",
+                                border: "1px solid rgba(255,255,255,0.1)",
+                                cursor: "pointer",
+                                display: "flex", alignItems: "center", justifyContent: "center",
+                            }}
+                            aria-label="Toggle theme"
                         >
-                            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+                            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
                         </button>
                     )}
+
+                    {/* Hamburger button — matches pratham.codes style */}
                     <button
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        style={{ color: "var(--foreground)", background: "none", border: "none", cursor: "pointer", padding: "6px", zIndex: 60, position: "relative" }}
+                        onClick={() => setIsMobileMenuOpen(true)}
+                        aria-label="Open menu"
+                        style={{
+                            width: "42px", height: "42px",
+                            borderRadius: "12px",
+                            background: "rgba(255,255,255,0.1)",
+                            border: "1px solid rgba(255,255,255,0.12)",
+                            cursor: "pointer",
+                            display: "flex", alignItems: "center", justifyContent: "center",
+                            flexDirection: "column", gap: "5px",
+                        }}
                     >
-                        <div style={{ width: "22px", height: "16px", display: "flex", flexDirection: "column", justifyContent: "space-between", position: "relative" }}>
-                            <span style={{ width: "100%", height: "2px", background: "var(--foreground)", borderRadius: "2px", transition: "all 0.3s", position: "absolute", top: isMobileMenuOpen ? "7px" : "0", transform: isMobileMenuOpen ? "rotate(45deg)" : "none" }} />
-                            <span style={{ width: "100%", height: "2px", background: "var(--foreground)", borderRadius: "2px", transition: "all 0.3s", position: "absolute", top: "7px", opacity: isMobileMenuOpen ? 0 : 1 }} />
-                            <span style={{ width: "100%", height: "2px", background: "var(--foreground)", borderRadius: "2px", transition: "all 0.3s", position: "absolute", top: isMobileMenuOpen ? "7px" : "14px", transform: isMobileMenuOpen ? "rotate(-45deg)" : "none" }} />
-                        </div>
+                        <span style={{ width: "18px", height: "2px", background: "var(--foreground)", borderRadius: "2px", display: "block" }} />
+                        <span style={{ width: "18px", height: "2px", background: "var(--foreground)", borderRadius: "2px", display: "block" }} />
+                        <span style={{ width: "18px", height: "2px", background: "var(--foreground)", borderRadius: "2px", display: "block" }} />
                     </button>
                 </div>
             </div>
 
-            {/* Mobile Menu Drawer */}
+            {/* ── Mobile Menu Overlay ── */}
             <AnimatePresence>
                 {isMobileMenuOpen && (
                     <>
-                        {/* Backdrop overlay */}
+                        {/* Dark backdrop */}
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            transition={{ duration: 0.3 }}
+                            transition={{ duration: 0.25 }}
                             onClick={() => setIsMobileMenuOpen(false)}
                             style={{
                                 position: "fixed",
                                 inset: 0,
                                 zIndex: 55,
-                                background: "rgba(8, 12, 24, 0.6)",
-                                backdropFilter: "blur(4px)",
-                                height: "100vh",
+                                background: "rgba(5, 8, 18, 0.85)",
+                                backdropFilter: "blur(6px)",
                             }}
                         />
 
-                        {/* Sliding Panel */}
+                        {/* Menu Panel */}
                         <motion.div
-                            initial={{ x: "100%" }}
-                            animate={{ x: 0 }}
-                            exit={{ x: "100%" }}
-                            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                            initial={{ opacity: 0, scale: 0.95, y: -12 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: -12 }}
+                            transition={{ type: "spring", damping: 28, stiffness: 260 }}
                             style={{
                                 position: "fixed",
-                                top: 0,
-                                right: 0,
-                                bottom: 0,
-                                width: "280px",
-                                maxWidth: "80vw",
-                                zIndex: 58,
-                                background: "var(--card)",
-                                borderLeft: "1px solid var(--border)",
-                                padding: "100px 32px 32px",
-                                display: "flex",
-                                flexDirection: "column",
-                                gap: "10px",
-                                height: "100vh",
-                                boxShadow: "-10px 0 30px rgba(0,0,0,0.5)",
+                                top: "70px",
+                                left: "12px",
+                                right: "12px",
+                                zIndex: 60,
+                                background: "rgba(16, 21, 36, 0.98)",
+                                border: "1px solid rgba(255,255,255,0.08)",
+                                borderRadius: "20px",
+                                padding: "28px 24px 24px",
+                                boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
                             }}
                         >
-                            {navLinks.map((link, i) => (
-                                <motion.a
-                                    key={link.name}
-                                    href={link.href}
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 0.1 + i * 0.05 }}
-                                    style={{
-                                        padding: "16px 0",
-                                        borderBottom: "1px solid var(--border-subtle)",
-                                        color: "var(--foreground)",
-                                        textDecoration: "none",
-                                        fontSize: "1.1rem",
-                                        fontWeight: 600,
-                                        letterSpacing: "0.02em",
-                                    }}
-                                >
-                                    {link.name}
-                                </motion.a>
-                            ))}
-
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.1 + navLinks.length * 0.05 }}
-                                style={{ marginTop: "32px", display: "flex", flexDirection: "column" }}
+                            {/* Close button */}
+                            <button
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                aria-label="Close menu"
+                                style={{
+                                    position: "absolute",
+                                    top: "16px",
+                                    right: "16px",
+                                    width: "36px", height: "36px",
+                                    borderRadius: "50%",
+                                    background: "rgba(255,255,255,0.08)",
+                                    border: "1px solid rgba(255,255,255,0.1)",
+                                    cursor: "pointer",
+                                    display: "flex", alignItems: "center", justifyContent: "center",
+                                    color: "var(--foreground)",
+                                }}
                             >
-                                <a
-                                    href="#contact"
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className="btn-accent"
-                                    style={{ justifyContent: "center", width: "100%" }}
-                                >
-                                    Let&apos;s Talk
-                                </a>
-                            </motion.div>
+                                <X size={16} />
+                            </button>
+
+                            {/* Header */}
+                            <p style={{ fontSize: "1.3rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Menu</p>
+                            <p style={{ fontSize: "0.82rem", color: "var(--muted-fg)", marginBottom: "20px" }}>Navigate to different sections</p>
+
+                            {/* Nav links */}
+                            <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginBottom: "20px" }}>
+                                {navLinks.map((link, i) => {
+                                    const isActive = activeSection === link.id;
+                                    return (
+                                        <motion.a
+                                            key={link.name}
+                                            href={link.href}
+                                            onClick={() => setIsMobileMenuOpen(false)}
+                                            initial={{ opacity: 0, y: 8 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ delay: 0.05 + i * 0.04 }}
+                                            style={{
+                                                display: "block",
+                                                padding: "14px 20px",
+                                                borderRadius: "14px",
+                                                textDecoration: "none",
+                                                fontSize: "1rem",
+                                                fontWeight: isActive ? 700 : 500,
+                                                color: isActive ? "#0a0e17" : "var(--foreground)",
+                                                background: isActive ? "#ffffff" : "transparent",
+                                                transition: "background 0.2s, color 0.2s",
+                                            }}
+                                        >
+                                            {link.name}
+                                        </motion.a>
+                                    );
+                                })}
+                            </div>
+
+                            {/* CTA */}
+                            <motion.a
+                                href="#contact"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.05 + navLinks.length * 0.04 }}
+                                style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    gap: "8px",
+                                    padding: "16px",
+                                    borderRadius: "14px",
+                                    background: "#ffffff",
+                                    color: "#0a0e17",
+                                    textDecoration: "none",
+                                    fontSize: "1rem",
+                                    fontWeight: 700,
+                                    width: "100%",
+                                }}
+                            >
+                                Let&apos;s talk&nbsp;&rarr;
+                            </motion.a>
                         </motion.div>
                     </>
                 )}

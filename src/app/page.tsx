@@ -278,12 +278,12 @@ export default function Home() {
                   <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
                     <div style={{ paddingLeft: "16px", borderLeft: "2px solid var(--accent)" }}>
                       <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Delhi Technological University</h4>
-                      <p style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 600, marginBottom: "4px" }}>2023 – 2027</p>
+                      <p style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 600, marginBottom: "4px" }}>Aug 2023 – May 2027</p>
                       <p style={{ fontSize: "0.85rem", color: "var(--muted-fg)" }}>B.Tech in CSE · CGPA: 8.41</p>
                     </div>
                     <div style={{ paddingLeft: "16px", borderLeft: "2px solid var(--border)" }}>
                       <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Sant Gyaneshwar Model School</h4>
-                      <p style={{ fontSize: "0.82rem", color: "var(--muted-fg)", fontWeight: 600, marginBottom: "4px" }}>2022 – 2023</p>
+                      <p style={{ fontSize: "0.82rem", color: "var(--muted-fg)", fontWeight: 600, marginBottom: "4px" }}>Apr 2022 – Mar 2023</p>
                       <p style={{ fontSize: "0.85rem", color: "var(--muted-fg)" }}>Senior Secondary (CBSE) · 93.8%</p>
                     </div>
                     <div style={{ paddingLeft: "16px", borderLeft: "2px solid var(--border)" }}>
