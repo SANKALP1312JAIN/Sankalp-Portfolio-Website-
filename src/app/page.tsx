@@ -14,7 +14,7 @@ const projectsData: ProjectModalData[] = [
   {
     title: "Signature Verification System",
     description: "Achieved 88% accuracy, 96.1% recall, 88.5% F1, and 95.7% ROC AUC by designing a Siamese Neural Network with contrastive loss. Built a Flask app with OpenCV PDF extraction and web UI for real-time verification.",
-    tech: ["PyTorch", "Flask", "OpenCV", "Python", "Siamese Networks"],
+    tech: ["PyTorch", "Flask", "OpenCV", "Python", "Siamese Networks", "Deep Learning", "REST API"],
     liveLink: "",
     githubLink: "https://github.com/SANKALP1312JAIN/Sign-verification-project",
     details: {
@@ -44,7 +44,7 @@ const projectsData: ProjectModalData[] = [
   {
     title: "Payment Gateway Simulation",
     description: "Architected an API-first intelligent payment orchestration system supporting UPI, card, and wallet flows, simulating 5,000+ transactions. Achieved 92–95% successful completion rate under stress testing.",
-    tech: ["Node.js", "Express.js", "MongoDB", "REST APIs"],
+    tech: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Microservices", "JavaScript", "JWT"],
     liveLink: "https://payment-gateway-sankalp-jain.vercel.app/",
     githubLink: "https://github.com/SANKALP1312JAIN/Payment-Gateway-Simulation-System",
     details: {
@@ -74,7 +74,7 @@ const projectsData: ProjectModalData[] = [
   {
     title: "Prompt Doctor",
     description: "Real-time AI prompt evaluator shipped as a Manifest v3 browser extension integrated into ChatGPT, Gemini, and Claude UIs. Engineered a low-latency (<1s) FastAPI backend with a hybrid inference pipeline (Cloud LLMs + on-device Transformers like spaCy & FLAN-T5) to score and rewrite prompts for clarity and completeness without code changes.",
-    tech: ["TypeScript", "FastAPI", "Python", "Transformers", "LLMs"],
+    tech: ["TypeScript", "FastAPI", "Python", "Transformers", "LLMs", "NLP", "Browser Extension"],
     liveLink: "",
     githubLink: "",
     details: {
@@ -104,7 +104,7 @@ const projectsData: ProjectModalData[] = [
   {
     title: "TuneMySnap",
     description: "AI-powered multimodal recommender mapping image context to music. Built a scalable FastAPI backend integrating CLIP & BLIP models with Gemini and Spotify APIs. Orchestrated containerized ML serving, achieving <3s end-to-end latency, and integrated Firebase OAuth2 for secure preference management.",
-    tech: ["FastAPI", "React", "Firebase", "VLMs", "Docker"],
+    tech: ["FastAPI", "React", "Firebase", "VLMs", "Docker", "Python", "OAuth2", "REST API"],
     liveLink: "",
     githubLink: "",
     details: {
@@ -134,7 +134,7 @@ const projectsData: ProjectModalData[] = [
   {
     title: "ForgeData",
     description: "Modular GAN-based synthetic data platform with 7+ architectures (CTGAN, DP-CTGAN, SMOTE-CTGAN, DoppelGANger, TextGAN, MedGAN). Features a GAN Selector agent, Privacy Guardian for GDPR/HIPAA/CCPA compliance, and a LangGraph-powered Responsible AI system for bias detection — all wired to a React/Next.js dashboard.",
-    tech: ["PyTorch", "GANs", "LangGraph", "React", "Next.js", "FastAPI"],
+    tech: ["PyTorch", "GANs", "LangGraph", "React", "Next.js", "FastAPI", "Python", "TypeScript"],
     liveLink: "",
     githubLink: "https://github.com/SANKALP1312JAIN/SYNTHETIC-DATASET-GENERATOR",
     details: {
@@ -164,7 +164,7 @@ const projectsData: ProjectModalData[] = [
   {
     title: "SAR to Optical Translation",
     description: "Built a ResNet18-based U-Net encoder-decoder architecture to translate synthetic aperture radar (SAR) satellite images into full-color optical images using paired image training for remote sensing applications.",
-    tech: ["PyTorch", "SMP", "ResNet18", "Computer Vision"],
+    tech: ["PyTorch", "SMP", "ResNet18", "Computer Vision", "Python", "Deep Learning"],
     liveLink: "",
     githubLink: "",
     details: {
