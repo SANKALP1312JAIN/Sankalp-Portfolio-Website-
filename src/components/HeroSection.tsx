@@ -122,6 +122,14 @@ export default function HeroSection() {
                         <a href="#contact" className="btn-outline">
                             Get In Touch
                         </a>
+                        <a
+                            href="https://www.linkedin.com/in/sankalp-jain-05a876281/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-outline"
+                        >
+                            LinkedIn ↗
+                        </a>
                     </div>
                 </motion.div>
 
