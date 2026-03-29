@@ -8,8 +8,10 @@ function roundTo50(n: number) {
 
 export default function AchievementStats() {
     const [lcRating, setLcRating] = useState<number | null>(null);
+    const [lcBadge, setLcBadge] = useState<string | null>(null);
     const [lcSolved, setLcSolved] = useState<number | null>(null);
     const [cfMaxRating, setCfMaxRating] = useState<number | null>(null);
+    const [cfBadge, setCfBadge] = useState<string | null>(null);
 
     useEffect(() => {
         // Fetch LeetCode API stats
@@ -22,21 +24,33 @@ export default function AchievementStats() {
             })
             .catch(() => { });
 
-        // Fetch LeetCode GraphQL (for contest rating)
+        // Fetch LeetCode GraphQL (for max rating and badge)
         fetch('/api/leetcode')
             .then(res => res.ok ? res.json() : null)
             .then(data => {
-                const rating = data?.data?.userContestRanking?.rating;
-                if (rating) setLcRating(Math.round(rating));
+                const history = data?.data?.userContestRankingHistory;
+                if (history && Array.isArray(history)) {
+                    const attended = history.filter((h: any) => h.attended);
+                    if (attended.length > 0) {
+                        const maxRating = Math.max(...attended.map((h: any) => h.rating || 0));
+                        setLcRating(Math.round(maxRating));
+                    }
+                }
+                const badge = data?.data?.userContestRanking?.badge?.name;
+                if (badge) setLcBadge(badge);
             })
             .catch(() => { });
 
-        // Fetch Codeforces (for max rating)
+        // Fetch Codeforces (for max rating and badge)
         fetch('/api/codeforces')
             .then(res => res.ok ? res.json() : null)
             .then(data => {
                 const max = data?.userData?.result?.[0]?.maxRating;
                 if (max) setCfMaxRating(max);
+                const rank = data?.userData?.result?.[0]?.maxRank;
+                if (rank) {
+                    setCfBadge(rank.charAt(0).toUpperCase() + rank.slice(1));
+                }
             })
             .catch(() => { });
     }, []);
@@ -46,17 +60,17 @@ export default function AchievementStats() {
 
     const items = [
         {
-            label: "LeetCode Knight — Rating",
+            label: `LeetCode ${lcBadge || "Knight"} — Max Rating`,
             // exact live rating, no rounding
-            stat: lcRating !== null ? `${lcRating}` : "1875",
+            stat: lcRating !== null ? `${lcRating}` : "1872",
             // problems solved rounded to nearest 50
             suffix: lcSolved !== null ? `${Math.floor(lcSolved / 50) * 50}+ problems solved` : "800+ problems solved",
             accent: true,
         },
         {
-            label: "Codeforces Pupil — Max Rating",
+            label: `Codeforces ${cfBadge || "Specialist"} — Max Rating`,
             // exact live max rating
-            stat: cfMaxRating !== null ? `${cfMaxRating}` : "1357",
+            stat: cfMaxRating !== null ? `${cfMaxRating}` : "1445",
             accent: false,
         },
         {
@@ -65,7 +79,7 @@ export default function AchievementStats() {
             accent: false,
         },
         {
-            label: "DTU CGPA: 8.41 · CBSE XII: 93.8%",
+            label: "DTU CGPA: 8.44 · CBSE XII: 93.8%",
             stat: null,
             accent: false,
         },

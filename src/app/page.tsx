@@ -259,7 +259,7 @@ export default function Home() {
                 <p className="section-label">Who I am</p>
                 <p style={{ color: "var(--muted-fg)", lineHeight: 1.8, marginBottom: "16px" }}>
                   I&apos;m <strong style={{ color: "var(--foreground)" }}>Sankalp Jain</strong>, a Computer Science undergraduate at{" "}
-                  <strong style={{ color: "var(--foreground)" }}>Delhi Technological University</strong> (CGPA: <strong style={{ color: "var(--accent)" }}>8.41</strong>). I build production-grade systems at the intersection of software engineering and applied AI.
+                  <strong style={{ color: "var(--foreground)" }}>Delhi Technological University</strong> (CGPA: <strong style={{ color: "var(--accent)" }}>8.44</strong>). I build production-grade systems at the intersection of software engineering and applied AI.
                 </p>
                 <p style={{ color: "var(--muted-fg)", lineHeight: 1.8, marginBottom: "16px" }}>
                   As an ML Intern at <strong style={{ color: "var(--foreground)" }}>Indian Oil Corporation Limited</strong>, I designed deep learning pipelines for signature verification achieving{" "}
@@ -279,7 +279,7 @@ export default function Home() {
                     <div style={{ paddingLeft: "16px", borderLeft: "2px solid var(--accent)" }}>
                       <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Delhi Technological University</h4>
                       <p style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 600, marginBottom: "4px" }}>Aug 2023 – May 2027</p>
-                      <p style={{ fontSize: "0.85rem", color: "var(--muted-fg)" }}>B.Tech in CSE · CGPA: 8.41</p>
+                      <p style={{ fontSize: "0.85rem", color: "var(--muted-fg)" }}>B.Tech in CSE · CGPA: 8.44</p>
                     </div>
                     <div style={{ paddingLeft: "16px", borderLeft: "2px solid var(--border)" }}>
                       <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Sant Gyaneshwar Model School</h4>

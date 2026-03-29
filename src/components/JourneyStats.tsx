@@ -362,7 +362,7 @@ export default function JourneyStats() {
                         <h3 style={{ fontSize: "1.4rem", fontWeight: 700, color: "var(--foreground)", letterSpacing: "-0.01em" }}>DIAMONDHEAD_13</h3>
                         <a href="https://codeforces.com/profile/DIAMONDHEAD_13" target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.85rem", color: "var(--accent)", textDecoration: "none", marginLeft: "auto" }}>View Profile ↗</a>
                     </div>
-                    <p style={{ fontSize: "1rem", color: "var(--muted-fg)", marginBottom: "28px" }}>Pupil rank — actively competing in Codeforces rounds.</p>
+                    <p style={{ fontSize: "1rem", color: "var(--muted-fg)", marginBottom: "28px" }}><span style={{ textTransform: "capitalize" }}>{cfStats?.userData?.result?.[0]?.rank || 'Specialist'}</span> rank — actively competing in Codeforces rounds.</p>
 
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "16px", marginBottom: "24px" }}>
                         <StatBox
