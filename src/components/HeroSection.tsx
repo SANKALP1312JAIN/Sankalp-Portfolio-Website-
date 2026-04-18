@@ -142,7 +142,7 @@ export default function HeroSection() {
                 >
                     <div className="hero-photo">
                         <Image
-                            src="/sankalp jain professional photo.png"
+                            src="/sankalp jain 2026 formal photo.jpg"
                             alt="Sankalp Jain"
                             fill
                             className="object-cover object-top"
