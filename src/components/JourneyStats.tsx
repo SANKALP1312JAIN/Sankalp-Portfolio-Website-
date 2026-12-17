@@ -219,7 +219,7 @@ export default function JourneyStats() {
 
     const EmptyChart = () => (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted-fg)", fontSize: "0.85rem", border: "1px dashed var(--border)", borderRadius: "10px" }}>
-            Loading stats…
+            {loading ? "Loading stats…" : "Live chart unavailable — view profile"}
         </div>
     );
 
@@ -261,8 +261,8 @@ export default function JourneyStats() {
 
                     {/* Stat row */}
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "16px", marginBottom: "24px" }}>
-                        <StatBox label="Total Solved" value={lcStatsAPI?.totalSolved || '--'} accent />
-                        <StatBox label="Active Days" value={lcStatsAPI?.submissionCalendar ? Object.keys(lcStatsAPI.submissionCalendar).length : '--'} accent />
+                        <StatBox label="Total Solved" value={lcStatsAPI?.totalSolved ?? (loading ? 'Loading' : '800+')} accent />
+                        <StatBox label="Active Days" value={lcStatsAPI?.submissionCalendar ? Object.keys(lcStatsAPI.submissionCalendar).length : (loading ? 'Loading' : 'See profile')} accent />
                         {/* Contest Badge with actual knight badge image */}
                         <div style={{ ...cardStyle, display: "flex", flexDirection: "column", gap: "10px" }}>
                             <span style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--muted-fg)" }}>Contest Badge</span>
@@ -273,7 +273,7 @@ export default function JourneyStats() {
                                 </span>
                             </div>
                         </div>
-                        <StatBox label="Contest Rating" value={lcGraphql?.userContestRanking ? Math.round(lcGraphql.userContestRanking.rating) : '--'} accent />
+                        <StatBox label="Contest Rating" value={lcGraphql?.userContestRanking ? Math.round(lcGraphql.userContestRanking.rating) : (loading ? 'Loading' : '1872')} accent />
                     </div>
 
                     {/* Heatmap */}
@@ -367,15 +367,15 @@ export default function JourneyStats() {
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "16px", marginBottom: "24px" }}>
                         <StatBox
                             label="Current Rank"
-                            value={cfStats?.userData?.result?.[0]?.rank || '--'}
+                            value={cfStats?.userData?.result?.[0]?.rank || (loading ? 'Loading' : 'Specialist')}
                             color={cfStats?.userData?.result?.[0]?.rating ? cfRankColor(cfStats.userData.result[0].rating) : undefined}
                         />
                         <StatBox
                             label="Max Rating"
-                            value={cfStats?.userData?.result?.[0]?.maxRating || '--'}
+                            value={cfStats?.userData?.result?.[0]?.maxRating || (loading ? 'Loading' : '1445')}
                             color={cfStats?.userData?.result?.[0]?.maxRating ? cfRankColor(cfStats.userData.result[0].maxRating) : undefined}
                         />
-                        <StatBox label="Problems Solved" value={solvedProblemsCount || '--'} accent />
+                        <StatBox label="Problems Solved" value={solvedProblemsCount || (loading ? 'Loading' : 'View profile')} accent />
                     </div>
 
                     <div style={{ ...cardStyle, minWidth: "0", overflow: "hidden" }}>

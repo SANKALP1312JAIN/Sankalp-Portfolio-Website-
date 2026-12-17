@@ -8,10 +8,40 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://sankalp-jain-portfolio.vercel.app";
+const description =
+  "Portfolio of Sankalp Jain, a software engineer and Amazon SDE intern building scalable backend systems, full-stack products, and applied AI solutions.";
+
 export const metadata: Metadata = {
-  title: "Sankalp Jain — Software Developer & AI Engineer",
-  description: "Portfolio of Sankalp Jain, a software developer specializing in scalable backend systems, AI/ML engineering, and full-stack applications. Based in New Delhi, India.",
-  keywords: ["Sankalp Jain", "Software Developer", "AI Engineer", "Delhi Technological University", "Portfolio", "LeetCode Knight", "Next.js", "PyTorch"],
+  metadataBase: new URL(siteUrl),
+  title: "Sankalp Jain — Software Engineer & AI Developer",
+  description,
+  authors: [{ name: "Sankalp Jain", url: siteUrl }],
+  creator: "Sankalp Jain",
+  keywords: [
+    "Sankalp Jain",
+    "Software Engineer",
+    "Amazon SDE Intern",
+    "Backend Developer",
+    "Full-Stack Developer",
+    "AI Engineer",
+    "Spring Boot",
+    "Next.js",
+    "PyTorch",
+    "Delhi Technological University",
+  ],
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    title: "Sankalp Jain — Software Engineer & AI Developer",
+    description,
+    siteName: "Sankalp Jain Portfolio",
+  },
+  twitter: {
+    card: "summary",
+    title: "Sankalp Jain — Software Engineer & AI Developer",
+    description,
+  },
 };
 
 export default function RootLayout({
@@ -21,9 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} font-sans antialiased`}
-      >
+      <body className={`${inter.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

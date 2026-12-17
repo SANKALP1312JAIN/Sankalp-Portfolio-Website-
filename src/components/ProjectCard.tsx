@@ -34,7 +34,7 @@ export default function ProjectCard({
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "flex-end", marginBottom: "20px" }}>
                 <div style={{ display: "flex", gap: "12px" }}>
                     {githubLink && githubLink !== "#" && (
-                        <a href={githubLink} target="_blank" rel="noopener noreferrer"
+                        <a href={githubLink} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} source code on GitHub in a new tab`}
                             style={{ color: "var(--muted-fg)", transition: "color 0.2s" }}
                             onMouseEnter={e => (e.currentTarget.style.color = "var(--accent)")}
                             onMouseLeave={e => (e.currentTarget.style.color = "var(--muted-fg)")}
@@ -45,7 +45,7 @@ export default function ProjectCard({
                         </a>
                     )}
                     {liveLink && liveLink !== "#" && liveLink !== "" && (
-                        <a href={liveLink} target="_blank" rel="noopener noreferrer"
+                        <a href={liveLink} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${title} live project in a new tab`}
                             style={{ color: "var(--muted-fg)", transition: "color 0.2s" }}
                             onMouseEnter={e => (e.currentTarget.style.color = "var(--accent)")}
                             onMouseLeave={e => (e.currentTarget.style.color = "var(--muted-fg)")}

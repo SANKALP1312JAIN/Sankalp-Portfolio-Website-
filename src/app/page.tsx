@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import TechTicker from "@/components/TechTicker";
+import TechTicker from "@/components/TechTicker"; import AmazonExperience from "@/components/AmazonExperience";
 import ProjectCard from "@/components/ProjectCard";
 import JourneyStats from "@/components/JourneyStats";
 import ContactSection from "@/components/ContactSection";
@@ -195,7 +195,7 @@ const projectsData: ProjectModalData[] = [
 
 const skillsData: Record<string, string[]> = {
   "Languages": ["C++", "Python", "Java", "JavaScript", "TypeScript", "SQL", "Bash"],
-  "Backend & APIs": ["Node.js", "Express.js", "FastAPI", "Flask", "REST APIs", "OAuth2", "JWT"],
+  "Backend & APIs": ["Spring Boot", "Node.js", "Express.js", "FastAPI", "Flask", "REST APIs", "OAuth2", "JWT"],
   "Frontend": ["React.js", "Next.js", "HTML", "CSS", "Tailwind CSS"],
   "ML & Frameworks": ["PyTorch", "TensorFlow", "scikit-learn", "LangGraph", "Docker", "Git"],
   "Core Computer Science": ["Data Structures & Algorithms", "Operating Systems", "DBMS", "Advanced DBMS", "Computer Networks", "Distributed Systems", "OOP", "Software Engineering", "Computer Architecture", "Theory of Computation", "Design & Analysis of Algorithms"],
@@ -212,7 +212,7 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <TechTicker />
+        <TechTicker />        <AmazonExperience />
 
         {/* ── Projects ── */}
         <section id="projects" style={{ padding: "96px 0", borderTop: "1px solid var(--border-subtle)" }}>
@@ -259,7 +259,7 @@ export default function Home() {
                 <p className="section-label">Who I am</p>
                 <p style={{ color: "var(--muted-fg)", lineHeight: 1.8, marginBottom: "16px" }}>
                   I&apos;m <strong style={{ color: "var(--foreground)" }}>Sankalp Jain</strong>, a Computer Science undergraduate at{" "}
-                  <strong style={{ color: "var(--foreground)" }}>Delhi Technological University</strong> (CGPA: <strong style={{ color: "var(--accent)" }}>8.44</strong>). I build production-grade systems at the intersection of software engineering and applied AI.
+                  <strong style={{ color: "var(--foreground)" }}>Delhi Technological University</strong> (CGPA: <strong style={{ color: "var(--accent)" }}>8.44</strong>). I build production-grade backend and full-stack systems, alongside applied AI products. Most recently, I worked as a Software Development Engineer Intern at Amazon.
                 </p>
                 <p style={{ color: "var(--muted-fg)", lineHeight: 1.8, marginBottom: "16px" }}>
                   As an ML Intern at <strong style={{ color: "var(--foreground)" }}>Indian Oil Corporation Limited</strong>, I designed deep learning pipelines for signature verification achieving{" "}
@@ -299,7 +299,7 @@ export default function Home() {
 
                 {/* Experience */}
                 <div className="card">
-                  <p className="section-label">Experience</p>
+                  <p className="section-label">Experience</p>                  <div style={{ marginBottom: "24px", paddingLeft: "16px", borderLeft: "2px solid var(--accent)" }}>                    <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Software Development Engineer Intern</h4>                    <p style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 600, marginBottom: "4px" }}>Jun – Dec 2026</p>                    <p style={{ fontSize: "0.85rem", color: "var(--foreground)", fontWeight: 600, marginBottom: "8px" }}>Amazon · Logistics Platform Portal Team</p>                    <p style={{ fontSize: "0.85rem", color: "var(--muted-fg)", lineHeight: 1.65 }}>Built permission-review and audience-targeting features, and designed distributed throttling across 12 APIs.</p>                  </div>
                   <div style={{ paddingLeft: "16px", borderLeft: "2px solid var(--accent)" }}>
                     <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Machine Learning Intern</h4>
                     <p style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 600, marginBottom: "4px" }}>June – July 2025</p>

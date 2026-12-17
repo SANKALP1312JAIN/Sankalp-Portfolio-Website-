@@ -4,7 +4,7 @@ const techStack = [
     // Languages
     "C++", "Python", "TypeScript", "JavaScript", "Java", "SQL", "Bash",
     // Backend
-    "Node.js", "Express.js", "FastAPI", "Flask", "REST APIs",
+    "Spring Boot", "Node.js", "Express.js", "FastAPI", "Flask", "REST APIs",
     // Frontend
     "React.js", "Next.js", "Tailwind CSS",
     // ML & AI
