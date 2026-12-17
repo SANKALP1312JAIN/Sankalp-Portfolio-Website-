@@ -359,3 +359,40 @@ body {
     font-size: 0.85rem;
   }
 }
+
+/* ─── Case-study disclosure ─── */
+.amazon-case-study summary {
+  border-radius: 8px;
+  list-style-position: outside;
+  padding: 4px 2px;
+}
+
+.amazon-case-study summary:hover {
+  color: var(--foreground) !important;
+}
+
+.amazon-case-study summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .tech-ticker-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

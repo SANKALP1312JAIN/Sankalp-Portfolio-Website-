@@ -18,7 +18,7 @@ export default function Navbar() {
             setIsScrolled(window.scrollY > 60);
 
             // Detect active section
-            const sections = ["home", "experience", "projects", "journey", "about", "contact"];
+            const sections = ["home", "experience", "skills", "projects", "journey", "about", "contact"];
             for (const id of sections.reverse()) {
                 const el = document.getElementById(id);
                 if (el && window.scrollY >= el.offsetTop - 120) {
@@ -38,7 +38,7 @@ export default function Navbar() {
     }, [isMobileMenuOpen]);
 
     const navLinks = [
-        { name: "Home", href: "#home", id: "home" }, { name: "Experience", href: "#experience", id: "experience" },
+        { name: "Home", href: "#home", id: "home" }, { name: "Experience", href: "#experience", id: "experience" }, { name: "Skills", href: "#skills", id: "skills" },
         { name: "About", href: "#about", id: "about" },
         { name: "Projects", href: "#projects", id: "projects" },
         { name: "Journey", href: "#journey", id: "journey" },

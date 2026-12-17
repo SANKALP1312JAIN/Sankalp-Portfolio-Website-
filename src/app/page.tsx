@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import TechTicker from "@/components/TechTicker"; import AmazonExperience from "@/components/AmazonExperience";
+import TechTicker from "@/components/TechTicker"; import AmazonExperience from "@/components/AmazonExperience"; import SkillsSection from "@/components/SkillsSection";
 import ProjectCard from "@/components/ProjectCard";
 import JourneyStats from "@/components/JourneyStats";
 import ContactSection from "@/components/ContactSection";
@@ -193,16 +193,7 @@ const projectsData: ProjectModalData[] = [
   },
 ];
 
-const skillsData: Record<string, string[]> = {
-  "Languages": ["C++", "Python", "Java", "JavaScript", "TypeScript", "SQL", "Bash"],
-  "Backend & APIs": ["Spring Boot", "Node.js", "Express.js", "FastAPI", "Flask", "REST APIs", "OAuth2", "JWT"],
-  "Frontend": ["React.js", "Next.js", "HTML", "CSS", "Tailwind CSS"],
-  "ML & Frameworks": ["PyTorch", "TensorFlow", "scikit-learn", "LangGraph", "Docker", "Git"],
-  "Core Computer Science": ["Data Structures & Algorithms", "Operating Systems", "DBMS", "Advanced DBMS", "Computer Networks", "Distributed Systems", "OOP", "Software Engineering", "Computer Architecture", "Theory of Computation", "Design & Analysis of Algorithms"],
-  "Mathematics for CS": ["Discrete Mathematics", "Probability & Statistics"],
-  "Artificial Intelligence & Data": ["Machine Learning", "Deep Learning", "Natural Language Processing", "Computer Vision"],
-  "Emerging Technologies": ["Blockchain Technology & Applications"],
-};
+const skillsData: Record<string, string[]> = { "Core Computer Science": ["Data Structures & Algorithms", "Operating Systems", "DBMS", "Computer Networks", "OOP", "Software Engineering", "Computer Architecture", "Theory of Computation", "Design & Analysis of Algorithms"], "Mathematics for CS": ["Discrete Mathematics", "Probability & Statistics"], "Artificial Intelligence & Data": ["Machine Learning", "Deep Learning", "Natural Language Processing", "Computer Vision"], };
 
 export default function Home() {
   const [selectedProject, setSelectedProject] = useState<ProjectModalData | null>(null);
@@ -212,7 +203,7 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <TechTicker />        <AmazonExperience />
+        <TechTicker />        <AmazonExperience />        <SkillsSection />
 
         {/* ── Projects ── */}
         <section id="projects" style={{ padding: "96px 0", borderTop: "1px solid var(--border-subtle)" }}>
@@ -315,9 +306,9 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Skills */}
+                {/* Coursework */}
                 <div className="card">
-                  <p className="section-label">Skills & Expertise</p>
+                  <p className="section-label">Relevant Coursework</p>
                   <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                     {Object.entries(skillsData).map(([category, items]) => (
                       <div key={category}>

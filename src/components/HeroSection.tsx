@@ -121,9 +121,7 @@ export default function HeroSection() {
             <a href="#experience" className="btn-accent">
               View Amazon Work →
             </a>
-            <a href="#projects" className="btn-outline">
-              View Projects
-            </a>
+            
             <a
               href="https://drive.google.com/file/d/1ZCbjcrv5kuxuTprcBSq-GLQFf4Ba2D8s/view?usp=drive_link"
               target="_blank"
@@ -133,18 +131,8 @@ export default function HeroSection() {
             >
               📄 Resume
             </a>
-            <a href="#contact" className="btn-outline">
-              Get In Touch
-            </a>
-            <a
-              href="https://www.linkedin.com/in/sankalp-jain-05a876281/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline"
-              aria-label="Open Sankalp Jain's LinkedIn profile in a new tab"
-            >
-              LinkedIn ↗
-            </a>
+            
+            
           </div>
         </motion.div>
 
