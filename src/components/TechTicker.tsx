@@ -36,7 +36,7 @@ export default function TechTicker() {
                 zIndex: 10, pointerEvents: "none",
             }} />
 
-            <div style={{ display: "flex", gap: "72px", width: "max-content", animation: "ticker 70s linear infinite" }}>
+            <div className="tech-ticker-track" style={{ display: "flex", gap: "72px", width: "max-content", animation: "ticker 70s linear infinite" }}>
                 {items.map((tech, i) => (
                     <span
                         key={i}
