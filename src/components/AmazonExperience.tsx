@@ -6,7 +6,7 @@ const amazonProjects = [
     title: "DSP Permission Baselining",
     summary:
       "Built a recurring, non-blocking access review inside the Logistics Portal Users page so Delivery Service Partner (DSP) managers can audit operator permissions individually or in bulk with a durable history record.",
-    scope: ["5,000+ DSPs", "2 Tier-1 APIs", "Jan & Jul cycles"],
+    scope: ["5,000+ DSPs", "2 Tier-1 APIs", "2 cycles/yr (Jan & Jul)", "Beyond 60-day TTL"],
     tech: ["Java", "Spring Boot", "React", "TypeScript", "DynamoDB", "DynamoDB Streams", "EventBridge", "SQS"],
     caseStudy: [
       {
@@ -33,8 +33,8 @@ const amazonProjects = [
     statusTone: "accent" as const,
     title: "Audience-Targeted Banners",
     summary:
-      "Extended Logistics Portal banners with experiment, segment, and resource-authorization targeting behind a typed 23-attribute contract, safely isolating targeting from page rendering.",
-    scope: ["3 targeting modes", "3 Production regions", "23 context attributes", "5 Production requests"],
+      "Extended Logistics Portal banners with experiment, segment, and resource-authorization targeting behind a typed 23-attribute contract, plus session-scoped banner dismissal across 20+ portal routes.",
+    scope: ["3 targeting modes", "3 Production regions", "23 context attributes", "200+ requests (30d)", "20+ routes"],
     tech: ["Java", "Spring Boot", "React", "TypeScript", "S3", "REST APIs", "AWS CDK", "Feature Flags", "API Contracts"],
     caseStudy: [
       {
@@ -43,7 +43,7 @@ const amazonProjects = [
       },
       {
         label: "What I built",
-        text: "Implemented a typed 23-attribute user-context contract across 3 Production regions supporting 3 audience types: experiment targeting (showing a banner only to a chosen treatment group via trusted user-context headers), segment targeting (validated, privately stored S3-backed partner lists checked at render time), and resource-authorization targeting (one resource type and up to 3 instances, requiring read authorization for all of them).",
+        text: "Implemented a typed 23-attribute user-context contract across 3 Production regions supporting 3 audience types: experiment targeting (showing a banner only to a chosen treatment group via trusted user-context headers), segment targeting (validated, privately stored S3-backed partner lists checked at render time), and resource-authorization targeting (one resource type and up to 3 instances, requiring read authorization for all of them). Also implemented banner dismissal across 20+ Logistics Portal routes, hiding banners across tabs and refreshes within a session and restoring them after a new login.",
       },
       {
         label: "Key decision",
@@ -51,7 +51,7 @@ const amazonProjects = [
       },
       {
         label: "Outcome",
-        text: "Live in Production across 3 regions and already supporting 5 Production targeting requests across coaching, task management, routing, and shift-summary portal workflows, enabling teams to reach intended DSPs instead of every visitor on a route.",
+        text: "Live in Production across 3 regions; received 200+ banner requests within 30 days and supported 5 Production requests for targeted banners across coaching, task management, routing, and shift-summary portal workflows, enabling teams to reach intended DSPs instead of every visitor on a route.",
       },
     ],
   },
@@ -137,7 +137,7 @@ export default function AmazonExperience() {
               marginBottom: "12px",
             }}
           >
-            Logistics Portal Platform Team · Jun 2026 – Dec 2026
+            Logistics Portal Platform Team · Jul 2026 – Dec 2026
           </p>
           <p style={{ color: "var(--muted-fg)", lineHeight: 1.8, marginBottom: "16px" }}>
             Shipped two full-stack Logistics Portal projects to Production—DSP
