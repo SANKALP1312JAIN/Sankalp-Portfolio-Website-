@@ -45,7 +45,7 @@ const projectsData: ProjectModalData[] = [
     title: "Payment Gateway Simulation",
     description: "Architected an API-first intelligent payment orchestration system supporting UPI, card, and wallet flows, simulating 5,000+ transactions. Achieved 92–95% successful completion rate under stress testing.",
     tech: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Microservices", "JavaScript", "JWT"],
-    liveLink: "https://payment-gateway-sankalp-jain.vercel.app/",
+    liveLink: "https://payment-gateway-simulation-system.vercel.app",
     githubLink: "https://github.com/SANKALP1312JAIN/Payment-Gateway-Simulation-System",
     details: {
       overview: "An API-first intelligent payment orchestration platform that simulates real-world payment gateway behavior at scale. The system supports multiple payment methods including UPI, credit/debit cards, and digital wallets, with built-in intelligent routing and retry mechanisms for maximizing transaction success rates.",
