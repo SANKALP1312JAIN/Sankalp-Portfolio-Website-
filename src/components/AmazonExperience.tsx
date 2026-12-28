@@ -1,69 +1,110 @@
 const amazonProjects = [
   {
     category: "Full-Stack Workflow",
-    title: "DSP Permission Reviews",
+    status: "Live in Production",
+    statusTone: "accent" as const,
+    title: "DSP Permission Baselining",
     summary:
-      "Built a manager-facing permission-review workflow for logistics partner accounts, with individual and bulk review paths and durable audit history.",
-    scope: ["2 Tier-1 APIs", "2 annual review cycles", "Event-driven audit trail"],
+      "Built a recurring, non-blocking access review inside the Logistics Portal Users page so Delivery Service Partner (DSP) managers can audit operator permissions individually or in bulk with a durable history record.",
+    scope: ["5,000+ DSPs", "2 Tier-1 APIs", "2 cycles/yr (Jan & Jul)", "Beyond 60-day TTL"],
     tech: ["Java", "Spring Boot", "React", "TypeScript", "DynamoDB", "DynamoDB Streams", "EventBridge", "SQS"],
     caseStudy: [
       {
         label: "Problem",
-        text: "Managers needed a repeatable way to review logistics partner access while preserving reliable state and a long-term audit record.",
+        text: "DSP owners grant operator permissions (account, finance, and custom roles) that previously persisted indefinitely until manually changed. Without a periodic prompt or verification record, stale access could accumulate silently and create security and compliance exposure.",
       },
       {
         label: "What I built",
-        text: "Two APIs in a Tier-1 service, a React and TypeScript bulk-review experience, DynamoDB tracking, and an asynchronous audit pipeline.",
+        text: "Embedded a twice-yearly review flow (recommended in January and July, delegable to Account Managers) directly in the Users page, where managers already run their team. Added temporary controls, a live progress banner (e.g., \"1 of 8 operators reviewed\"), pending/reviewed filters, and one-by-one or confirmed bulk mark-as-reviewed actions, backed by 2 new Tier-1 service APIs and DynamoDB tracking.",
       },
       {
         label: "Key decision",
-        text: "I kept the user workflow responsive by recording audit events through DynamoDB Streams, EventBridge, and SQS.",
+        text: "Kept day-to-day administration unblocked—Add User and Edit work unchanged so misconfigured access can be fixed on the spot, and temporary review controls disappear once a review finishes or closes. Audit history is recorded asynchronously as \"Permissions Reviewed\" (with reviewer identity and server-side timestamp) via DynamoDB Streams, EventBridge, and SQS to preserve records beyond the 60-day operational-record TTL.",
+      },
+      {
+        label: "Outcome",
+        text: "Deployed to Production ahead of its first January review cycle, giving DSPs a lightweight habit for keeping access tidy and giving the business a lasting compliance trail without slowing anyone down.",
       },
     ],
   },
   {
     category: "Audience Targeting",
+    status: "Live in Production",
+    statusTone: "accent" as const,
     title: "Audience-Targeted Banners",
     summary:
-      "Extended portal notifications with experiment, segment, and resource-based targeting behind one typed contract and safe failure handling.",
-    scope: ["3 targeting methods", "3 Production regions", "23 typed context attributes"],
-    tech: ["Java", "Spring Boot", "React", "TypeScript", "REST APIs", "AWS CDK", "Feature Flags", "API Contracts"],
+      "Extended Logistics Portal banners with experiment, segment, and resource-authorization targeting behind a typed 23-attribute contract, plus session-scoped banner dismissal across 20+ portal routes.",
+    scope: ["3 targeting modes", "3 Production regions", "23 context attributes", "200+ requests (30d)", "20+ routes"],
+    tech: ["Java", "Spring Boot", "React", "TypeScript", "S3", "REST APIs", "AWS CDK", "Feature Flags", "API Contracts"],
     caseStudy: [
       {
         label: "Problem",
-        text: "Portal notifications needed several audience-selection methods without coupling targeting failures to page rendering or authorization.",
+        text: "Banners are how teams share updates and coaching on the Logistics Portal, yet every visitor to a route previously saw the same message—even when it applied only to one group. Teams needed precise audience targeting without exposing messages to unintended visitors or risking page disruptions.",
       },
       {
         label: "What I built",
-        text: "A typed 23-attribute request contract supporting experiment, segment, and resource targeting across three Production regions.",
+        text: "Implemented a typed 23-attribute user-context contract across 3 Production regions supporting 3 audience types: experiment targeting (showing a banner only to a chosen treatment group via trusted user-context headers), segment targeting (validated, privately stored S3-backed partner lists checked at render time), and resource-authorization targeting (one resource type and up to 3 instances, requiring read authorization for all of them). Also implemented banner dismissal across 20+ Logistics Portal routes, hiding banners across tabs and refreshes within a session and restoring them after a new login.",
       },
       {
         label: "Key decision",
-        text: "Each targeting method runs independently and fails closed, so an unavailable check cannot expose a banner to the wrong audience.",
+        text: "Scoped targeting strictly to deciding who sees a single banner, failing closed when a check is denied or unavailable. It never blocks page rendering, never alters ordinary untargeted banners, and lets visitors outside the audience continue normally.",
+      },
+      {
+        label: "Outcome",
+        text: "Live in Production across 3 regions; received 200+ banner requests within 30 days and supported 5 Production requests for targeted banners across coaching, task management, routing, and shift-summary portal workflows, enabling teams to reach intended DSPs instead of every visitor on a route.",
       },
     ],
   },
   {
     category: "Service Reliability",
+    status: "Staged Rollout",
+    statusTone: "neutral" as const,
     title: "Distributed API Throttling",
     summary:
-      "Designed distributed throttling for 12 APIs with separate protection for critical authorization and administrative operations.",
-    scope: ["12 APIs", "4 policy scopes", "3 critical + 9 administrative"],
+      "Designed distributed throttling for 12 Tier-1 service APIs across 4 policy scopes, separating burst protection for critical authorization and administrative operations.",
+    scope: ["12 Tier-1 APIs", "4 policy scopes", "3 critical + 9 admin"],
     tech: ["Java", "Spring Boot", "AWS AppConfig", "CloudWatch", "AWS CDK", "Distributed Systems", "Rate Limiting"],
     caseStudy: [
       {
         label: "Problem",
-        text: "A Tier-1 service needed burst protection while accounting for different risk levels across authorization and administrative APIs.",
+        text: "A Tier-1 service needed burst protection while accounting for different risk profiles across critical authorization endpoints and administrative APIs.",
       },
       {
         label: "What I built",
-        text: "Regional sustained limits, per-task burst protection, dynamic configuration, monitoring, and policies across four scopes.",
+        text: "Defined regional sustained limits, per-task burst protection, dynamic configuration via AWS AppConfig, CloudWatch monitoring, and differentiated throttling policies across 4 scopes covering 3 critical authorization APIs and 9 administrative APIs.",
       },
       {
         label: "Key decision",
-        text: "The rollout starts in observe-only mode before enforcement so limits can be evaluated safely against real traffic patterns.",
+        text: "Started the rollout in observe-only mode before enforcement so rate limits could be evaluated safely against real traffic patterns without risking unintended drops on critical paths.",
+      },
+      {
+        label: "Outcome",
+        text: "Established a staged enforcement path across 12 Tier-1 APIs with clear visibility into traffic bursts and risk-tiered protection boundaries.",
       },
     ],
+  },
+];
+
+const internshipTasks = [
+  {
+    title: "End-to-End Ownership",
+    detail:
+      "Owned features from initial design discussion through service model, data layer, backend APIs, React/TypeScript UI, infrastructure, CI/CD pipeline, rollout, and Production support.",
+  },
+  {
+    title: "Cross-Team Platform Integration",
+    detail:
+      "Collaborated across authorization, auditing, and user-context platform teams to integrate safely with shared Tier-1 systems while keeping changes tightly isolated.",
+  },
+  {
+    title: "Staged Rollouts & Real-User Verification",
+    detail:
+      "Broke large changes into small, rollback-safe steps promoted through Beta, Gamma, and Production, monitoring closely after each stage and validating real user flows beyond a green build.",
+  },
+  {
+    title: "Stakeholder Demos & Decision Logs",
+    detail:
+      "Recorded narrated walkthrough demos so teams could inspect live features asynchronously without extra meetings, and documented technical decisions and trade-offs for future maintainers.",
   },
 ];
 
@@ -75,7 +116,7 @@ export default function AmazonExperience() {
       style={{ padding: "96px 0", borderTop: "1px solid var(--border-subtle)" }}
     >
       <div className="container">
-        <div style={{ marginBottom: "40px", maxWidth: "800px" }}>
+        <div style={{ marginBottom: "40px", maxWidth: "820px" }}>
           <p className="section-label">Latest Experience</p>
           <h2
             id="amazon-experience-heading"
@@ -96,12 +137,13 @@ export default function AmazonExperience() {
               marginBottom: "12px",
             }}
           >
-            Logistics Platform Portal Team · Jun 2026 – Dec 2026
+            Logistics Portal Platform Team · Jul 2026 – Dec 2026
           </p>
           <p style={{ color: "var(--muted-fg)", lineHeight: 1.8, marginBottom: "16px" }}>
-            Built backend and full-stack features for permission reviews and
-            audience-targeted notifications, and designed distributed API
-            throttling for a Tier-1 service.
+            Shipped two full-stack Logistics Portal projects to Production—DSP
+            Permission Baselining and Audience-Targeted Banners—owning them from
+            initial design through Beta, Gamma, Production rollout, and ongoing
+            support, and designed distributed API throttling for a Tier-1 service.
           </p>
           <p
             style={{
@@ -114,9 +156,10 @@ export default function AmazonExperience() {
               padding: "12px 14px",
             }}
           >
-            Amazon source code is confidential. These case studies describe the
-            problems, verified scope, technologies, and engineering decisions
-            without exposing internal implementation details.
+            Amazon source code and internal system names are confidential. These
+            case studies summarize the problems, verified scope, engineering
+            decisions, and Production outcomes without exposing internal
+            implementation details or screenshots.
           </p>
         </div>
 
@@ -133,23 +176,51 @@ export default function AmazonExperience() {
               className="card"
               style={{ height: "100%", display: "flex", flexDirection: "column" }}
             >
-              <p
+              <div
                 style={{
-                  alignSelf: "flex-start",
-                  background: "var(--accent-dim)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "999px",
-                  color: "var(--accent)",
-                  fontSize: "0.7rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "8px",
                   marginBottom: "18px",
-                  padding: "5px 10px",
-                  textTransform: "uppercase",
                 }}
               >
-                {project.category}
-              </p>
+                <p
+                  style={{
+                    background: "var(--accent-dim)",
+                    border: "1px solid var(--border)",
+                    borderRadius: "999px",
+                    color: "var(--accent)",
+                    fontSize: "0.7rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    padding: "5px 10px",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  {project.category}
+                </p>
+                <span
+                  style={{
+                    background: project.statusTone === "accent" ? "var(--accent-dim)" : "transparent",
+                    border:
+                      project.statusTone === "accent"
+                        ? "1px solid var(--border-hover)"
+                        : "1px solid var(--border-subtle)",
+                    borderRadius: "999px",
+                    color: project.statusTone === "accent" ? "var(--foreground)" : "var(--muted-fg)",
+                    fontSize: "0.68rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.04em",
+                    padding: "4px 10px",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {project.status}
+                </span>
+              </div>
+
               <h3
                 style={{
                   color: "var(--foreground)",
@@ -210,56 +281,125 @@ export default function AmazonExperience() {
                 ))}
               </ul>
 
-              <details className="amazon-case-study" style={{ marginTop: "24px" }}>
-                <summary
-                  style={{
-                    color: "var(--accent)",
-                    cursor: "pointer",
-                    fontSize: "0.88rem",
-                    fontWeight: 700,
-                  }}
-                >
-                  View case study
-                </summary>
-                <div
-                  style={{
-                    borderTop: "1px solid var(--border-subtle)",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "16px",
-                    marginTop: "14px",
-                    paddingTop: "16px",
-                  }}
-                >
-                  {project.caseStudy.map((section) => (
-                    <div key={section.label}>
-                      <h4
-                        style={{
-                          color: "var(--foreground)",
-                          fontSize: "0.78rem",
-                          fontWeight: 700,
-                          letterSpacing: "0.08em",
-                          marginBottom: "5px",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        {section.label}
-                      </h4>
-                      <p
-                        style={{
-                          color: "var(--muted-fg)",
-                          fontSize: "0.84rem",
-                          lineHeight: 1.65,
-                        }}
-                      >
-                        {section.text}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </details>
+              <div style={{ marginTop: "auto", paddingTop: "24px" }}>
+                <details className="amazon-case-study">
+                  <summary
+                    style={{
+                      color: "var(--accent)",
+                      cursor: "pointer",
+                      fontSize: "0.88rem",
+                      fontWeight: 700,
+                    }}
+                  >
+                    View case study
+                  </summary>
+                  <div
+                    style={{
+                      borderTop: "1px solid var(--border-subtle)",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "16px",
+                      marginTop: "14px",
+                      paddingTop: "16px",
+                    }}
+                  >
+                    {project.caseStudy.map((section) => (
+                      <div key={section.label}>
+                        <h4
+                          style={{
+                            color: "var(--foreground)",
+                            fontSize: "0.78rem",
+                            fontWeight: 700,
+                            letterSpacing: "0.08em",
+                            marginBottom: "5px",
+                            textTransform: "uppercase",
+                          }}
+                        >
+                          {section.label}
+                        </h4>
+                        <p
+                          style={{
+                            color: "var(--muted-fg)",
+                            fontSize: "0.84rem",
+                            lineHeight: 1.65,
+                          }}
+                        >
+                          {section.text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              </div>
             </article>
           ))}
+        </div>
+
+        <div style={{ marginTop: "48px" }}>
+          <h3
+            id="amazon-tasks-heading"
+            style={{
+              color: "var(--foreground)",
+              fontSize: "1.15rem",
+              fontWeight: 700,
+              marginBottom: "6px",
+            }}
+          >
+            Core Responsibilities &amp; How I Shipped
+          </h3>
+          <p
+            style={{
+              color: "var(--muted-fg)",
+              fontSize: "0.9rem",
+              lineHeight: 1.7,
+              marginBottom: "20px",
+              maxWidth: "720px",
+            }}
+          >
+            Day-to-day engineering practices across design, delivery, rollout,
+            and post-launch support during the six-month internship.
+          </p>
+          <div
+            role="list"
+            aria-labelledby="amazon-tasks-heading"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+              gap: "16px",
+            }}
+          >
+            {internshipTasks.map((task) => (
+              <div
+                key={task.title}
+                role="listitem"
+                className="card"
+                style={{
+                  borderLeft: "3px solid var(--accent)",
+                  padding: "20px 22px",
+                }}
+              >
+                <h4
+                  style={{
+                    color: "var(--foreground)",
+                    fontSize: "0.96rem",
+                    fontWeight: 700,
+                    marginBottom: "6px",
+                  }}
+                >
+                  {task.title}
+                </h4>
+                <p
+                  style={{
+                    color: "var(--muted-fg)",
+                    fontSize: "0.86rem",
+                    lineHeight: 1.65,
+                  }}
+                >
+                  {task.detail}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

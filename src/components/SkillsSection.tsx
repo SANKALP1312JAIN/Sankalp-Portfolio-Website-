@@ -8,7 +8,7 @@ const skillGroups = [
   {
     title: "Cloud & Infrastructure",
     description: "AWS services used for data, event processing, configuration, monitoring, and infrastructure.",
-    skills: ["AWS", "DynamoDB", "DynamoDB Streams", "EventBridge", "SQS", "AWS AppConfig", "CloudWatch", "AWS CDK"],
+    skills: ["AWS", "DynamoDB", "DynamoDB Streams", "S3", "EventBridge", "SQS", "AWS AppConfig", "CloudWatch", "AWS CDK"],
     amazon: true,
   },
   {
