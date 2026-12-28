@@ -290,7 +290,25 @@ export default function Home() {
 
                 {/* Experience */}
                 <div className="card">
-                  <p className="section-label">Experience</p>                  <div style={{ marginBottom: "24px", paddingLeft: "16px", borderLeft: "2px solid var(--accent)" }}>                    <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Software Development Engineer Intern</h4>                    <p style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 600, marginBottom: "4px" }}>Jun – Dec 2026</p>                    <p style={{ fontSize: "0.85rem", color: "var(--foreground)", fontWeight: 600, marginBottom: "8px" }}>Amazon · Logistics Platform Portal Team</p>                    <p style={{ fontSize: "0.85rem", color: "var(--muted-fg)", lineHeight: 1.65 }}>Built permission-review and audience-targeting features, and designed distributed throttling across 12 APIs.</p>                  </div>
+                  <p className="section-label">Experience</p>
+                  <div style={{ marginBottom: "24px", paddingLeft: "16px", borderLeft: "2px solid var(--accent)" }}>
+                    <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Software Development Engineer Intern</h4>
+                    <p style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 600, marginBottom: "4px" }}>Jun – Dec 2026</p>
+                    <p style={{ fontSize: "0.85rem", color: "var(--foreground)", fontWeight: 600, marginBottom: "12px" }}>Amazon · Logistics Portal Platform Team</p>
+                    <ul style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                      {[
+                        "Shipped DSP Permission Baselining to Production across 5,000+ DSPs with individual and bulk review UI, 2 Tier-1 APIs, DynamoDB tracking, and an async audit pipeline",
+                        "Launched Audience-Targeted Banners across 3 Production regions (experiment, segment, and resource-authorization targeting; 23-attribute contract), supporting 5 Production requests",
+                        "Designed distributed API throttling across 12 Tier-1 APIs and 4 policy scopes with regional/per-task limits and observe-only staged rollout",
+                        "Owned changes end to end across service model, backend, UI, infrastructure, Beta → Gamma → Production rollouts, demos, and Production support",
+                      ].map(item => (
+                        <li key={item} style={{ display: "flex", gap: "8px", fontSize: "0.85rem", color: "var(--muted-fg)" }}>
+                          <span style={{ color: "var(--accent)", flexShrink: 0 }}>→</span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                   <div style={{ paddingLeft: "16px", borderLeft: "2px solid var(--accent)" }}>
                     <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "4px" }}>Machine Learning Intern</h4>
                     <p style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 600, marginBottom: "4px" }}>June – July 2025</p>
