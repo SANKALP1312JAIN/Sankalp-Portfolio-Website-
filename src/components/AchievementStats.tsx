@@ -79,7 +79,7 @@ export default function AchievementStats() {
             accent: false,
         },
         {
-            label: "DTU CGPA: 8.44 · CBSE XII: 93.8%",
+            label: "DTU CGPA: 8.5 · CBSE XII: 93.8%",
             stat: null,
             accent: false,
         },
